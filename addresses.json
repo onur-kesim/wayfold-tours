@@ -1,0 +1,7 @@
+{
+  "tour": "http://127.0.0.1:8490",
+  "coach": "http://localhost:8491",
+  "museum": "http://localhost:8492",
+  "restaurant": "http://localhost:8493",
+  "hotel": "http://localhost:8494"
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wayfold Tours: parts other builders can reuse</title>
+<meta name="description" content="Three small files from this site that any open agentic website can reuse: one consent card for several partners, a fallback for busy free models, and a scripted run without a key.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="plain-page">
+<header class="top"><p class="name"><a href="./">Wayfold Tours</a></p><p>For builders</p></header>
+<main>
+  <section class="about" aria-labelledby="title">
+    <h1 id="title" class="plain">Three parts you can reuse</h1>
+    <p>These files were written for this site and load no other library. Each one is a single file you can read in a few minutes. They work with the reference runtime from the agentic-web repository. Take them, change them, ship them: they are under the MIT licence, and the licence text is at the end of this page.</p>
+
+    <h2>1. One consent card for several partners</h2>
+    <p><a href="js/shared-consent.js">js/shared-consent.js</a> (about 110 lines and the licence)</p>
+    <p>When an agent asks four partner sites in one message, the visitor normally answers four cards. This file shows one card with every address and the whole text of every request. A yes covers exactly those requests, each one time, within the same message to the assistant and for two minutes at most. A request that differs by one character gets a card of its own, with its whole text. No card offers “always allow”, and a request that is long, or written with anything but plain letters, digits and punctuation on one line, is not sent, so a yes never reaches further than the words on the screen. It relies on the reference runtime asking for consent one request at a time, as it does today.</p>
+    <p>To use it: set <code>SharedConsent.source</code> to a function that returns the questions your page is about to ask, each as <code>{name, host, text}</code>. Then return <code>SharedConsent.answer(info, chatElement)</code> from the engine’s <code>onConsent</code> hook. It answers “allow” or “decline”. At the start of each message to the assistant call <code>SharedConsent.granted.clear()</code> and set <code>SharedConsent.inMessage = true</code>. At its end set it to <code>false</code> and clear again, so that a late yes grants nothing.</p>
+
+    <h2>2. A fallback for busy free models</h2>
+    <p><a href="js/free-model.js">js/free-model.js</a> (about 90 lines and the licence)</p>
+    <p>“Connect with OpenRouter” gives a visitor a free model, and free models are often busy. This file notices the refusal, tries the next free model that can call tools, and tells the visitor which model it uses now. It only ever picks a model whose name ends in <code>:free</code>, so it cannot spend money. It also turns the account’s daily and per-minute limits into one plain sentence. A real error, such as a refused key, is shown as it came and never as “busy”. Load it before the runtime with one script tag.</p>
+
+    <h2>3. A scripted run without a key</h2>
+    <p><a href="js/scripted.js">js/scripted.js</a> (about 170 lines and the licence)</p>
+    <p>A script answers the runtime’s model requests inside the page, so a visitor without a key can watch the real page work: the real runtime, the real partner sites, the real consent card and the real private data. It is labelled as a script on the page, and it says so in the chat when the visitor types something it cannot play. The pattern is general; the answers in the file are this site’s.</p>
+
+    <h2>How a company answers, so that a page can plan with it</h2>
+    <p>A company’s site needs an assistant that can be asked from another site, and private fields that its network file allows out: <code>offered_times</code>, and <code>offered_ways</code> if it can take a group in another way. The words in the chat are for people. The page plans only from these fields:</p>
+    <pre><code>{ "ok": true, "date": "2027-01-09", "people": 32,
+  "times": [{ "start": "14:40", "until": "21:00", "feeUsd": 0 }] }
+
+{ "ok": true, "date": "2027-01-09", "people": 32,
+  "ways": [{ "way": "two halves", "times": [{ "start": "15:30", "until": "18:00", "feeUsd": 0,
+    "parts": [{ "start": "15:30", "people": 16 }, { "start": "16:00", "people": 16 }] }] }] }</code></pre>
+    <p>An answer with the wrong date, the wrong group size, a time that is not a clock time or a missing fee is not used. To take part, a company publishes these fields, and a window that receives <code>change-request</code> and sends back <code>change-result</code> with a yes or a no. The tour page then needs that company’s address and one more desk in its network file. It does not search for companies by itself: the tour company chooses whom it works with.</p>
+
+    <h2>How this site was checked</h2>
+    <p>The planner is checked on two sets of 1,000 random cases, each against a second solver written another way. Several review passes by separate AI reviewers then found defects in the consent card, the planner and the messages. They were fixed, most of them with a test. The whole story runs in headless Chrome: one card for four companies, nothing sent before the yes, a company saying no, a company confirming the wrong time, and the story with the keyboard only. To show that the scripted run sends nothing to an AI provider, Chrome was told to send everything outside the computer to a proxy that lets nothing through and writes down every address. The five sites asked for none.</p>
+
+    <h2>Licence</h2>
+    <p>The MIT licence covers these three files. The runtime folder, site.js, assistant.css and the bridge come from the <a href="https://github.com/cognizant-ai-labs/agentic-web">agentic-web repository</a> and stay under <a href="runtime/LICENSE.txt">Apache-2.0</a>.</p>
+    <p class="small">MIT License. Copyright (c) 2026 Onur Kesim. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+    <p><a href="./">Back to the tour page</a></p>
+  </section>
+</main>
+</body>
+</html>

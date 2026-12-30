@@ -1,0 +1,19 @@
+Wayfold Tours
+Copyright (c) 2026 Onur Kesim. Our own files are under the MIT License (LICENSE).
+
+This repository also contains files from cognizant-ai-labs/agentic-web
+(https://github.com/cognizant-ai-labs/agentic-web), commit 2775370b561495317472a1edaf879d1dbf28f353,
+under the Apache License 2.0. They are not under the MIT License.
+The full licence text is in vendor/agentify-website/LICENSE.
+
+Copied unchanged:
+  vendor/agentify-website/   from skills/agentify-website/ (runtime, scripts, the bridge
+                             templates and network.hocon)
+
+Changed for this site in December 2026:
+  vendor/adapted/site.js         from templates/site.js
+  vendor/adapted/assistant.css   from templates/assistant.css
+  networks.mjs                   the shared agent rules come from templates/network.hocon
+
+The build copies the runtime and the changed files into tour/ and sites/. Those copies
+keep the same licence.

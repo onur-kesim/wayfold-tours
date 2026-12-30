@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wayfold Tours: put a late day back together</title>
+<meta name="description" content="The group landed late. Ask the coach, the museum, the restaurant and the hotel what they can still do, and get one new day that works for all of them.">
+<link rel="stylesheet" href="assistant.css">
+<meta name="theme-color" content="#17060a">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main>
+<section id="stage" class="stage" aria-labelledby="headline">
+  <canvas id="picture" aria-hidden="true"></canvas>
+  <div id="flat" class="flat" aria-hidden="true"></div>
+  <p class="brand">Wayfold Tours</p>
+  <p class="eyebrow">Tour duty desk</p>
+  <p class="corner"><button type="button" id="pause" aria-pressed="false" aria-label="Pause the picture">❚❚</button> <button type="button" id="talk" aria-expanded="false" aria-controls="dock">Ask<span> the assistant</span></button></p>
+  <p id="when" class="when" aria-hidden="true"><b></b><span></span></p>
+  <div id="tags" class="tags" role="group" aria-label="The stops of the day"></div>
+  <div id="scripted" class="scripted" hidden><b>Scripted run, no AI.</b> <span id="scripted-next"></span> <button type="button" id="demo-end">End it</button></div>
+  <div class="lead">
+    <div id="news" class="news" hidden></div>
+    <p id="left-out" class="news" role="status" hidden></p>
+    <ul id="wishes" class="chips" aria-label="What the group needs"></ul>
+    <p id="summary"></p>
+    <h1 id="headline">Put a late day back together</h1>
+  </div>
+  <form id="form" class="acts">
+    <label class="landed">Landing <input id="landing" type="time" step="300" required aria-label="New landing time"></label>
+    <button type="button" id="next" class="main" hidden></button>
+    <button type="button" id="ask" class="main">Ask the four companies</button>
+    <button type="button" class="ask-halves" hidden></button>
+    <button type="button" id="start-again" hidden>Open all bookings again</button>
+    <button type="button" id="demo" aria-describedby="demo-note">Try the demo, no key</button>
+    <p id="demo-note" class="demo-note">Made-up companies. Nothing is really booked.</p>
+  </form>
+  <p id="said" class="sr-only" role="status"></p>
+</section>
+<p id="message" class="message" role="alert"></p>
+<section class="today" aria-labelledby="day-title">
+  <h2 id="day-title">Today <span><span id="people"></span> people</span></h2>
+  <div id="options" class="options" role="group" aria-label="Days to choose from" hidden></div>
+  <ol id="day" class="day"></ol>
+  <p id="dropped" class="dropped"></p>
+  <div id="record" class="record" hidden>
+    <h3>Who was asked, and what was agreed</h3>
+    <ol id="record-list"></ol>
+    <p><button type="button" id="record-copy">Copy</button> <span id="record-said" role="status"></span></p>
+    <p class="small">Kept in this tab only: reloading the page clears it. “This desk” is whoever sits here; the page does not know your name.</p>
+  </div>
+</section>
+<section class="sites" aria-labelledby="sites-title">
+  <h2 id="sites-title">Four companies</h2>
+  <p class="made-up">Made up, like the bookings. Nothing is really booked or charged.</p>
+  <ul id="companies" class="companies" aria-label="The four companies, each on its own site"></ul>
+</section>
+<section class="paper">
+  <div class="private">
+    <h2>Your private note</h2>
+    <label for="note">No assistant and no company can read it.</label>
+    <textarea id="note" rows="4">Flight ZQ 418. Mrs Adeyemi walks with a stick, front seat. Mr Lindqvist: 70th birthday today.</textarea>
+  </div>
+  <div class="about" id="about" aria-labelledby="about-title" role="group">
+    <h2 id="about-title">How it works</h2>
+      <details><summary>Code plans</summary><p>Ordinary code on this page tries every order of the stops with every time the companies offered. It keeps to opening hours, road times, the end of the driver’s day and your wishes. No AI works out a time.</p></details>
+      <details><summary>The assistant asks</summary><p>It turns your words into wishes you can see and remove, and carries four prepared questions to four sites. Each prepared question holds a date, a group size and a time, and nothing else: never a wish. Anything else an assistant wants to send is shown to you whole, on a card of its own, and you can refuse. A request that is long, or written with anything but plain letters, digits and punctuation on one line, is not sent at all. No assistant can confirm, cancel or pay.</p></details>
+      <details><summary>Assistants can settle something new</summary><p>Ask one company a question of your own, such as “can the museum take us in two halves?” or “can it let us in later?”. Your assistant puts it to that company’s assistant, which looks in the company’s own book: it says yes with times and a fee, or a plain no with what the company can do instead. You see every word before it is sent, and the page checks the offer before it plans with it.</p></details>
+      <details><summary>You decide</summary><p>Each change is confirmed in that company’s own window, which checks its own book again at that moment. A company can say no, and the day is planned again. If you called a company instead, press “They said yes by phone” or “They said no by phone”: the page takes your word, and its record says there is no receipt.</p></details>
+      <details><summary>A company’s answer is checked</summary><p>The times travel as data, and the page plans only from data it has checked: the right date, the right group size, real clock times. A receipt for a different time from the one you agreed to is refused. What a company’s window writes is shown to you as plain text, and this page does not hand it to the assistant.</p></details>
+      <details><summary>See the other side</summary><p>After the companies have answered, open one company’s staff view under “Four companies”: mark a time as taken, then confirm that time here. Its window reads the staff’s marks. Its assistant may not see them, because browsers keep a site’s storage apart when another site calls it. Its window says no and this page plans again. To see a bad receipt refused, switch on the demo control on a company’s site.</p></details>
+      <details><summary>Limits</summary><p>Wayfold Tours, the harbour town and the four companies are made up, with made-up people and bookings. Nothing is really booked or charged. This is not client work. One day, one group and four companies are built in. The scripted run uses no AI: it plays the prepared request, and it looks for a few English words in a wish or in a question for one company. A company’s own assistant runs in your browser on your AI provider, which is how the open agentic web works, so its instructions and its replies do reach that provider.</p></details>
+    <p><a href="builders.html">For builders: the parts you can reuse</a></p>
+  </div>
+</section>
+</main>
+<aside id="dock" class="dock" aria-label="The assistant">
+  <button type="button" id="dock-close" aria-label="Close the assistant">✕</button>
+  <!-- assistant -->
+  <p class="try"><button type="button" id="dock-see" hidden>See the new day</button> <button type="button" id="dock-next" class="main" hidden></button> <button type="button" id="demo-halves" class="ask-halves" hidden></button> <button type="button" id="demo-wish" hidden>“Leave out the walk, no extra fees”</button> <span id="demo-type" hidden>Or type a wish: “Dinner no later than 19:30.”</span></p>
+</aside>
+<script type="module" src="js/free-model.js"></script>
+<script type="module" src="js/page.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>

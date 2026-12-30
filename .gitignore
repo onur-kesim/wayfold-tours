@@ -1,0 +1,25 @@
+# Written by build.mjs
+/sites/
+/dist/
+/tour/runtime/
+/tour/bridge/
+/tour/.well-known/
+/tour/index.html
+/tour/site.js
+/tour/assistant.css
+/tour/agent-manifest.json
+/tour/agent-mcp.json
+/tour/links.json
+/tour/nsdeploy*.json
+/tour/wayfold_tours.*
+/tour/_headers
+/tour/_redirects
+/tour/.nojekyll
+/tour/js/free-model.js
+/tour/js/hologram.js
+/tour/js/shapes.js
+/tour/js/partners.js
+# Screenshots of the browser tests
+/pictures/
+node_modules/
+.env*
